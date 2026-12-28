@@ -219,8 +219,9 @@ impl HasVolume for Cube {
 
 impl_shape3d!(Cube);
 
-pub fn cube(sidelen: f64) -> Cube {
-    Cube::new(sidelen)
+pub fn cube(sidelen: f64) -> AResult<Cube> {
+
+    Ok(Cube::new(sidelen))
 }
 
 /// A regular [hexahedron](https://en.wikipedia.org/wiki/Hexahedron)

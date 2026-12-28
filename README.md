@@ -187,12 +187,13 @@ FAB provides constructors for common geometric primitives.
 
 | Constructor | Return type | Description |
 | --- | --- | --- |
-| `cube()` | `Cube` | Cube |
-| `cuboid()` | `Result<Cuboid>` | Rectangular cuboid |
-| `ball()` | `Result<Ball>` | Solid sphere |
-| `cylinder()` | `Result<Cylinder>` | Circular cylinder |
+| `cube()` | `anyhow::Result<Cube>` | Cube |
+| `cuboid()` | `anyhow::Result<Cuboid>` | Rectangular cuboid |
+| `ball()` | `anyhow::Result<Ball>` | Solid sphere |
+| `cylinder()` | `anyhow::Result<Cylinder>` | Circular cylinder |
 
 See [src/shapes.rs](src/shapes.rs) for the current implementation.
+
 
 ### Geometric operations
 
@@ -213,6 +214,7 @@ use fab::shapes::Shape3D;
 Boolean operations return a `CompositeShape3D` that can itself
 be used in subsequent geometric operations.
 
+
 ### Volume
 
 Shapes implementing the `HasVolume` trait provide a method for
@@ -225,6 +227,7 @@ let block = cube(10.0);
 
 assert_eq!(block.volume(), 1000.0);
 ```
+
 
 ## Extending FAB
 
