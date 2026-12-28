@@ -104,33 +104,29 @@ fn main() -> AResult<()> {
     Ok(())
 }
 
-// Produce a string that defines a stub design for `fab new`
 fn default_design_rs(name: &str, description: &str) -> String {
-
     format!(
 r#"use anyhow::Result as AResult;
 
-use monstertruck::modeling::Solid;
-
 use fab::design::Design;
-use fab::shapes::cube;
+use fab::shapes::{{Cube, cube}};
 
 fn main() -> AResult<()> {{
     design().compile()
 }}
 
-pub fn design() -> Design {{
-    Design::new({name:?}, {description:?})
-        .set_spec(specification)
+pub fn design() -> Design<Cube> {{
+    Design::new({name:?}, {description:?}, specification)
 }}
 
-pub fn specification() -> Solid {{
+pub fn specification() -> Cube {{
     // Put your code here to create custom designs
-    cube(1.0).unwrap()
+    cube(1.0)
 }}
 "#
     )
 }
+
 
 fn write_default_rs(
     name: &str,
@@ -177,6 +173,7 @@ fn sync_fab_cargo_dependencies() -> AResult<()> {
     let required =
 r#"[dependencies]
 anyhow = "1.0.104"
+cgmath = "0.18.0"
 chrono = { version = "0.4.45", features = ["clock"] }
 clap = { version = "4.6.7", features = ["derive"] }
 console = "0.16.6"
